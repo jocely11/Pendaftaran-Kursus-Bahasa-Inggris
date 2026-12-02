@@ -1,138 +1,379 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pendaftaran Kursus Bahasa Asing</title>
-
-    <!-- Menghubungkan HTML dengan CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaMaster Prep — Pendaftaran Kursus TOEFL & IELTS</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <header>
-        <h1>Pendaftaran Kursus Bahasa Asing</h1>
-        <p>Registrasi kelas persiapan TOEFL / IELTS</p>
-    </header>
 
-    <main class="container">
+  <!-- =========================================================
+       FUNGSI 1: STICKY PROMO BANNER & NAVIGASI UTAMA
+       ========================================================= -->
+  <header class="sticky-banner">
+    <div class="banner-content">
+      <span class="badge-promo">%</span>
+      <div>
+        <strong>Diskon 20% Kelas Persiapan TOEFL & IELTS</strong>
+        <span class="banner-sub">Berlaku otomatis untuk seluruh pendaftaran paket bulan ini</span>
+      </div>
+    </div>
+  </header>
 
-        <!-- Banner diskon -->
-        <section class="banner">
-            <h2>Diskon 20% Kelas TOEFL &amp; IELTS</h2>
-            <p>Daftar sebelum 31 Oktober!</p>
-        </section>
+  <nav id="main-navbar" class="navbar hidden">
+    <div class="nav-brand">
+      <span class="logo-icon">LM</span>
+      <div>
+        <h1>LinguaMaster Prep</h1>
+        <small>TOEFL & IELTS Preparation Center</small>
+      </div>
+    </div>
+    <div class="nav-user-info">
+      <div class="user-meta">
+        <strong id="nav-user-name">Peserta</strong>
+        <span id="nav-user-target">Target: -</span>
+      </div>
+      <button type="button" id="btn-logout" class="btn-outline-danger">Keluar</button>
+    </div>
+  </nav>
 
-        <!-- Tabel jadwal kelas -->
-        <section class="card">
-            <h2>Jadwal Kelas</h2>
-            <p>Pilih kelas yang sesuai dengan kebutuhanmu.</p>
+  <main class="container">
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Kelas</th>
-                            <th>Jadwal</th>
-                            <th>Sisa Kuota</th>
-                        </tr>
-                    </thead>
+    <!-- =========================================================
+         FUNGSI 2: AUTENTIKASI (SIGN IN & SIGN UP + EXPECTED RESULT)
+         ========================================================= -->
+    <section id="auth-section" class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Portal Pendaftaran Kursus Bahasa Inggris</h2>
+          <p>Masuk atau buat akun untuk melihat kuota kelas dan jadwal persiapan TOEFL/IELTS.</p>
+        </div>
 
-                    <tbody>
-                        <tr>
-                            <td>TOEFL Preparation</td>
-                            <td>Senin &amp; Rabu</td>
-                            <td>5 kursi</td>
-                        </tr>
+        <div class="auth-tabs">
+          <button type="button" id="tab-signin" class="tab-btn active">Sign In</button>
+          <button type="button" id="tab-signup" class="tab-btn">Sign Up</button>
+        </div>
 
-                        <tr>
-                            <td>IELTS Academic</td>
-                            <td>Selasa &amp; Kamis</td>
-                            <td>8 kursi</td>
-                        </tr>
+        <!-- Form Sign In -->
+        <form id="form-signin" class="auth-form">
+          <div class="form-group">
+            <label for="signin-email">Email</label>
+            <input type="email" id="signin-email" placeholder="nama@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signin-password">Kata Sandi</label>
+            <input type="password" id="signin-password" placeholder="Masukkan kata sandi" required />
+          </div>
+          <button type="submit" class="btn-primary btn-block">Masuk ke Beranda Kursus</button>
+          <button type="button" id="btn-demo-login" class="btn-secondary btn-block">
+            Masuk Cepat dengan Akun Demo
+          </button>
+        </form>
 
-                        <tr>
-                            <td>TOEFL Intensif</td>
-                            <td>Sabtu</td>
-                            <td>2 kursi</td>
-                        </tr>
-
-                        <tr>
-                            <td>TOEFL Preparation</td>
-                            <td>Jumat</td>
-                            <td>20 kursi</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- Form Sign Up -->
+        <form id="form-signup" class="auth-form hidden">
+          <fieldset class="form-fieldset">
+            <legend>1. Identitas Peserta</legend>
+            <div class="form-group">
+              <label for="signup-name">Nama Lengkap</label>
+              <input type="text" id="signup-name" placeholder="Contoh: Dimas Arya" required />
             </div>
-        </section>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="dimas@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="signup-phone">No. WhatsApp</label>
+                <input type="tel" id="signup-phone" placeholder="081234567890" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Buat Kata Sandi</label>
+              <input type="password" id="signup-password" placeholder="Minimal 6 karakter" required />
+            </div>
+          </fieldset>
 
-        <!-- Form pendaftaran -->
-        <section class="card">
-            <h2>Form Pendaftaran</h2>
+          <fieldset class="form-fieldset">
+            <legend>2. Lokasi & Expected Result Les</legend>
+            <div class="form-group">
+              <label for="signup-location">Lokasi Cabang Kursus Terdekat</label>
+              <select id="signup-location" required>
+                <option value="">-- Pilih Lokasi Anda --</option>
+                <option value="Jakarta Selatan">Jakarta Selatan (Jl. Sudirman Kav. 45)</option>
+                <option value="Bandung">Bandung (Jl. Dago No. 112)</option>
+                <option value="Yogyakarta">Yogyakarta (Jl. Kaliurang KM 5)</option>
+                <option value="Surabaya">Surabaya (Jl. Gubeng Raya No. 28)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="signup-test-type">Program Ujian</label>
+                <select id="signup-test-type" required>
+                  <option value="TOEFL ITP">TOEFL ITP (Maks. 677)</option>
+                  <option value="IELTS Academic">IELTS Academic (Maks. 9.0)</option>
+                  <option value="TOEFL iBT">TOEFL iBT (Maks. 120)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="signup-target-score">Expected Result (Target Skor)</label>
+                <input type="number" step="0.5" id="signup-target-score" placeholder="Contoh: 580" required />
+                <small id="score-hint" class="input-hint">Maksimal skor TOEFL ITP adalah 677</small>
+              </div>
+            </div>
+          </fieldset>
 
-            <form id="registrationForm" novalidate>
+          <button type="submit" class="btn-primary btn-block">Daftar Akun & Lanjutkan</button>
+        </form>
+      </div>
+    </section>
 
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input
-                        type="text"
-                        id="nama"
-                        placeholder="Masukkan nama lengkap"
-                        required
-                    >
+    <!-- =========================================================
+         FUNGSI 3: HOME TEMPAT KURSUS (JADWAL AKTIF, TABEL KUOTA & PAKET)
+         ========================================================= -->
+    <section id="home-section" class="hidden">
+
+      <!-- Kartu Jadwal Aktif (Muncul/Ter-update otomatis setelah pembayaran selesai) -->
+      <div id="active-schedule-card" class="active-schedule-box hidden">
+        <div class="schedule-badge">TERDAFTAR & AKTIF</div>
+        <h3>Jadwal Kursus Aktif Anda</h3>
+        <p class="schedule-subtitle">Pendaftaran Anda telah terkonfirmasi. Berikut detail pelaksanaan kelas:</p>
+        <div class="schedule-grid">
+          <div class="schedule-item">
+            <span>Paket Kursus</span>
+            <strong id="active-pkg-name">-</strong>
+          </div>
+          <div class="schedule-item">
+            <span>Hari Belajar</span>
+            <strong id="active-pkg-day">-</strong>
+          </div>
+          <div class="schedule-item">
+            <span>Waktu / Sesi</span>
+            <strong id="active-pkg-time">-</strong>
+          </div>
+          <div class="schedule-item">
+            <span>Lokasi Tempat Kursus</span>
+            <strong id="active-pkg-location">-</strong>
+          </div>
+          <div class="schedule-item">
+            <span>Ruang Kelas</span>
+            <strong id="active-pkg-room">-</strong>
+          </div>
+          <div class="schedule-item">
+            <span>Metode Pembayaran</span>
+            <strong id="active-pkg-payment">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Profil & Tabel Jadwal/Kuota -->
+      <div class="card-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Ringkasan Jadwal & Kuota Kelas</h2>
+            <p id="home-location-subtitle">Menampilkan ketersediaan kursi di cabang pilihan Anda</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="quota-table">
+            <thead>
+              <tr>
+                <th>Paket Kelas</th>
+                <th>Jadwal Hari</th>
+                <th>Waktu</th>
+                <th>Sisa Kuota</th>
+              </tr>
+            </thead>
+            <tbody id="quota-table-body">
+              <!-- Diisi otomatis oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Katalog Paket Persiapan TOEFL/IELTS -->
+      <div class="section-title-row">
+        <h2>Pilihan Paket Persiapan TOEFL & IELTS</h2>
+        <p>Klik <strong>Lihat Detail Paket</strong> untuk memeriksa fasilitas ruangan, biaya, dan pendaftaran.</p>
+      </div>
+      <div id="packages-grid" class="packages-grid">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FUNGSI 4: DETAIL PAKET (KUOTA, GAMBAR RUANGAN, BIAYA & DAFTAR)
+         ========================================================= -->
+    <section id="detail-section" class="hidden">
+      <button type="button" id="btn-back-home" class="btn-back">← Kembali ke Daftar Paket</button>
+
+      <div class="detail-layout">
+        <!-- Kolom Kiri: Galeri Gambar Ruangan -->
+        <div class="detail-gallery card-panel">
+          <div id="room-main-preview" class="room-preview-box">
+            <!-- Ilustrasi SVG ruangan dirender oleh JavaScript -->
+          </div>
+          <div class="room-thumbnails" id="room-thumbnails">
+            <!-- Tombol ganti sudut ruangan -->
+          </div>
+          <p id="room-caption" class="room-caption">Tampilan Utama Ruang Kelas</p>
+        </div>
+
+        <!-- Kolom Kanan: Informasi Kuota, Jadwal & Biaya -->
+        <div class="detail-info card-panel">
+          <span id="detail-category" class="pill-tag">TOEFL Preparation</span>
+          <h2 id="detail-title">Nama Paket</h2>
+          <p id="detail-desc" class="detail-description">Deskripsi lengkap paket kursus.</p>
+
+          <div class="detail-specs">
+            <div class="spec-row">
+              <span>Sisa Kuota Kursi</span>
+              <strong id="detail-quota" class="text-success">5 Kursi Tersedia</strong>
+            </div>
+            <div class="spec-row">
+              <span>Jadwal Hari</span>
+              <strong id="detail-day">Senin & Rabu</strong>
+            </div>
+            <div class="spec-row">
+              <span>Waktu Belajar</span>
+              <strong id="detail-time">18.30 – 20.30 WIB</strong>
+            </div>
+            <div class="spec-row">
+              <span>Lokasi Tempat Kursus</span>
+              <strong id="detail-location">Cabang Jakarta Selatan</strong>
+            </div>
+            <div class="spec-row">
+              <span>Ruangan & Fasilitas</span>
+              <strong id="detail-facilities">AC, Smart TV, Audio Lab, Modul Cetak</strong>
+            </div>
+          </div>
+
+          <div class="price-box">
+            <div>
+              <small class="price-original" id="detail-original-price">Rp 2.000.000</small>
+              <div class="price-final" id="detail-final-price">Rp 1.600.000</div>
+              <small class="price-note">Sudah termasuk diskon promo 20% & 2x Try Out resmi</small>
+            </div>
+          </div>
+
+          <button type="button" id="btn-go-register" class="btn-primary btn-block btn-lg">
+            Daftar Paket Ini
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FUNGSI 5: PEMILIHAN CARA PEMBAYARAN (DP / DI TEMPAT / QRIS & VA)
+         ========================================================= -->
+    <section id="payment-section" class="hidden">
+      <button type="button" id="btn-back-detail" class="btn-back">← Kembali ke Detail Paket</button>
+
+      <div class="payment-layout">
+        <div class="card-panel">
+          <h2>Pilih Metode Pembayaran</h2>
+          <p>Selesaikan pemilihan metode pembayaran untuk mengamankan kuota kelas Anda.</p>
+
+          <form id="form-payment">
+            <div class="payment-options">
+              <!-- Opsi 1: Bayar di Muka -->
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Bayar di Muka (DP 50%)" checked />
+                <div class="payment-card-body">
+                  <strong>1. Bayar di Muka (Down Payment 50%)</strong>
+                  <p>Bayar uang muka sebesar <span id="dp-amount-text">Rp 800.000</span> sekarang untuk mengunci kursi, pelunasan saat pertemuan pertama.</p>
                 </div>
+              </label>
 
-                <div class="form-group">
-                    <label for="kelas">Pilih Kelas</label>
-
-                    <select id="kelas" required>
-                        <option value="">-- Pilih kelas --</option>
-                        <option value="TOEFL Preparation">
-                            TOEFL Preparation
-                        </option>
-                        <option value="IELTS Academic">
-                            IELTS Academic
-                        </option>
-                        <option value="TOEFL Intensif">
-                            TOEFL Intensif
-                        </option>
-                    </select>
+              <!-- Opsi 2: Bayar di Tempat -->
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Bayar di Tempat (On-Site)" />
+                <div class="payment-card-body">
+                  <strong>2. Bayar di Tempat (On-Site)</strong>
+                  <p>Lakukan pembayaran tunai atau kartu debit/kredit langsung di meja resepsionis lokasi tempat kursus sebelum kelas dimulai.</p>
                 </div>
+              </label>
 
-                <div class="form-group">
-                    <label for="skor">Target Skor TOEFL</label>
-
-                    <input
-                        type="number"
-                        id="skor"
-                        placeholder="Contoh: 600"
-                        min="1"
-                        max="677"
-                        required
-                    >
-
-                    <p class="hint" id="pesanSkor">
-                        Skor TOEFL ITP maksimal adalah 677.
-                    </p>
+              <!-- Opsi 3: Bayar di Sistem (QRIS / Virtual Account) -->
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="Bayar di Sistem" />
+                <div class="payment-card-body">
+                  <strong>3. Bayar di Sistem (QRIS / Virtual Account)</strong>
+                  <p>Verifikasi otomatis instan melalui pemindaian QRIS atau transfer Virtual Account bank.</p>
                 </div>
+              </label>
+            </div>
 
-                <button type="submit" class="btn-daftar">
-                    Daftar Sekarang
-                </button>
-            </form>
+            <!-- Sub-pilihan khusus jika "Bayar di Sistem" dipilih -->
+            <div id="system-payment-box" class="system-subbox hidden">
+              <label>Pilih Kanal Pembayaran Sistem:</label>
+              <div class="channel-tabs">
+                <button type="button" class="channel-btn active" data-channel="QRIS">QRIS Instan</button>
+                <button type="button" class="channel-btn" data-channel="Virtual Account (VA)">Virtual Account (VA)</button>
+              </div>
 
-            <!-- Hasil pendaftaran -->
-            <div class="success" id="hasil" aria-live="polite"></div>
-        </section>
-    </main>
+              <div id="channel-qris-panel" class="channel-detail">
+                <div class="qr-mock">
+                  <svg viewBox="0 0 100 100" width="110" height="110">
+                    <rect width="100" height="100" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                    <rect x="10" y="10" width="25" height="25" fill="#0f172a"/>
+                    <rect x="15" y="15" width="15" height="15" fill="#ffffff"/>
+                    <rect x="18" y="18" width="9" height="9" fill="#0f172a"/>
+                    <rect x="65" y="10" width="25" height="25" fill="#0f172a"/>
+                    <rect x="70" y="15" width="15" height="15" fill="#ffffff"/>
+                    <rect x="73" y="18" width="9" height="9" fill="#0f172a"/>
+                    <rect x="10" y="65" width="25" height="25" fill="#0f172a"/>
+                    <rect x="15" y="70" width="15" height="15" fill="#ffffff"/>
+                    <rect x="18" y="73" width="9" height="9" fill="#0f172a"/>
+                    <rect x="45" y="20" width="10" height="10" fill="#0f766e"/>
+                    <rect x="42" y="42" width="16" height="16" fill="#0f766e"/>
+                    <rect x="65" y="65" width="12" height="12" fill="#0f172a"/>
+                    <rect x="80" y="75" width="10" height="15" fill="#0f172a"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>QRIS Nasional — LinguaMaster Prep</strong>
+                  <p>Scan kode QR di samping menggunakan aplikasi e-Wallet atau Mobile Banking Anda.</p>
+                </div>
+              </div>
 
-    <footer>
-        &copy; 2026 Kursus Bahasa Asing
-    </footer>
+              <div id="channel-va-panel" class="channel-detail hidden">
+                <div>
+                  <strong>Nomor Virtual Account (BCA / Mandiri / BNI)</strong>
+                  <div class="va-number">8801 2902 6499 6611</div>
+                  <small>Otomatis terverifikasi setelah transfer sesuai nominal tagihan.</small>
+                </div>
+              </div>
+            </div>
 
-    <!-- Menghubungkan HTML dengan JavaScript -->
-    <script src="script.js"></script>
+            <button type="submit" class="btn-primary btn-block btn-lg">
+              Konfirmasi Pendaftaran & Simpan Jadwal
+            </button>
+          </form>
+        </div>
+
+        <!-- Ringkasan Pendaftaran -->
+        <aside class="card-panel summary-aside">
+          <h3>Ringkasan Pendaftaran</h3>
+          <div class="summary-list">
+            <div><span>Nama Peserta</span><strong id="pay-user-name">-</strong></div>
+            <div><span>Paket Dipilih</span><strong id="pay-pkg-name">-</strong></div>
+            <div><span>Jadwal</span><strong id="pay-pkg-schedule">-</strong></div>
+            <div><span>Lokasi Kursus</span><strong id="pay-pkg-location">-</strong></div>
+            <hr />
+            <div class="total-row">
+              <span>Total Biaya</span>
+              <strong id="pay-total-amount">Rp 0</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
